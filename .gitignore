@@ -1,0 +1,3 @@
+# Ignore database backups and temporary files
+*.sql
+*.tmp
