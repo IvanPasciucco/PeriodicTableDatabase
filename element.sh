@@ -9,6 +9,8 @@ fi
 PSQL="psql --username=freecodecamp --dbname=periodic_table -t --no-align -c"
 
 # Check if input is numeric (atomic number) or text (symbol or name)
+# Numeric input searches by atomic number
+# Text input searches by symbol or name
 if [[ $1 =~ ^[0-9]+$ ]]; then
   # Search by atomic number
   ELEMENT=$($PSQL "SELECT e.atomic_number, e.symbol, e.name, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius, t.type FROM elements e JOIN properties p ON e.atomic_number = p.atomic_number JOIN types t ON p.type_id = t.type_id WHERE e.atomic_number = $1;")
