@@ -23,7 +23,7 @@ if [[ -z $ELEMENT ]]; then
   echo "I could not find that element in the database."
 else
   IFS="|" read -r atomic_number symbol name atomic_mass melting_point boiling_point type <<< "$ELEMENT"
-  # Trim whitespace from all fields
+  # Trim whitespace from all fields for clean output
   atomic_number=$(echo "$atomic_number" | xargs)
   symbol=$(echo "$symbol" | xargs)
   name=$(echo "$name" | xargs)
